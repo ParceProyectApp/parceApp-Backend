@@ -18,6 +18,10 @@ export class CreateRestaurantDto {
   @IsString()
   address: string;
 
+  @IsOptional()
+  @IsString()
+  description?: string;
+
   @IsNotEmpty({ message: 'La latitud es requerida' })
   @IsString()
   latitude: string;

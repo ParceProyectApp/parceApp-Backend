@@ -43,6 +43,18 @@ export class RestaurantsController {
     return this.restaurantsService.update(id, updateRestaurantDto);
   }
 
+  @Put('my-restaurant/update')
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({ summary: 'Actualizar el restaurante del usuario autenticado (owner)' })
+  @ApiResponse({ status: 200, description: 'Restaurante actualizado' })
+  async updateMyRestaurant(
+    @Body() updateRestaurantDto: UpdateRestaurantDto,
+    @Request() req: any,
+  ) {
+    const userId = req.user.id;
+    return this.restaurantsService.updateByUserId(userId, updateRestaurantDto);
+  }
+
   @Delete(':id')
   @Roles('admin', 'superadmin')
   @ApiOperation({ summary: 'Eliminar restaurante (solo admin)' })

@@ -64,4 +64,26 @@ export class RestaurantsService {
       throw new NotFoundException('No se encontró restaurante para este usuario');
     }
   }
+
+  async updateByUserId(userId: string, updateRestaurantDto: UpdateRestaurantDto) {
+    try {
+      // Primero obtener el restaurante del usuario
+      const restaurant = await this.restaurantsRepository.getRestaurantByUserId(userId);
+      if (!restaurant) {
+        throw new NotFoundException('No se encontró restaurante para este usuario');
+      }
+
+      // Actualizar el restaurante usando su ID
+      const updatedRestaurant = await this.restaurantsRepository.update(restaurant.id, updateRestaurantDto);
+      if (!updatedRestaurant) {
+        throw new NotFoundException('Restaurante no encontrado');
+      }
+      return updatedRestaurant;
+    } catch (error: any) {
+      if (error instanceof NotFoundException) {
+        throw error;
+      }
+      throw new BadRequestException(`Error al actualizar restaurante: ${error.message}`);
+    }
+  }
 }
