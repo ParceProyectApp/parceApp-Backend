@@ -13,6 +13,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UsersModule } from './modules/users/users.module';
 import { ProductsModule } from './modules/products/products.module';
 import { RestaurantsModule } from './modules/restaurants/restaurants.module';
+import { EventsModule } from './modules/events/events.module';
 
 // Guards
 import { JwtAuthGuard } from './modules/auth/guards/jwt-auth.guard';
@@ -45,6 +46,7 @@ import { RolesGuard } from './modules/common/guards/roles.guard';
     UsersModule,
     ProductsModule,
     RestaurantsModule,
+    EventsModule,
   ],
   controllers: [AppController],
   providers: [
